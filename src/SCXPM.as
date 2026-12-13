@@ -109,7 +109,11 @@ const array< string > szAchievementNames =
 	"Last Normalcy",
 	"Is that it?",
 	"Made in Quake",
-	"Tedious luck"
+	"Tedious luck",
+	// New achievements must always be added at the END of this list (the vault depends on the order)
+	"Kawayuku Dekitane!",
+	"Dead Men Tell No Tales",
+	"Freedom Awaits"
 };
 
 array< int > xp( 33 );
@@ -7992,6 +7996,12 @@ string GetAchievementMission( const int& in iAchievementID )
 			szReturn = "Clear map it_has_leaks:\n\n> No deaths\n> With handicap [Limited Equipment]"; break;
 		case 57: // Tedious luck
 			szReturn = "Get the good ending on leprechaun3-2"; break;
+		case 58: // Kawayuku Dekitane!
+			szReturn = "Win cs_hokkaido with a perfect 3-0 score"; break;
+		case 59: // Dead Men Tell No Tales
+			szReturn = "Clear map cs_galleon-f:\n\n> No deaths\n> With handicap [Medical Phobia]\n> In less than 20 minutes"; break;
+		case 60: // Freedom Awaits
+			szReturn = "Clear map yabma:\n\n> No deaths\n> With handicap [Karmic Retribution]"; break;
 		default:
 			szReturn = "ERR_UNKNOWN_ACHIEVEMENT"; break;
 	}
@@ -8237,6 +8247,35 @@ void GiveAchievementReward( const int& in index, const int& in iAchievementID )
 				xp[ index ] += ( engage_mode ? 32000 : 16000 );
 				earnedxp[ index ] += ( engage_mode ? 32000 : 16000 );
 				
+				break;
+			}
+			case 58: // Kawayuku Dekitane!
+			{
+				g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Congratulations! Your reward for clearing the achievement is " + ( engage_mode ? "\"6,000 XP\"" : "\"3,000 XP\"" ) + "!\n" );
+				xp[ index ] += ( engage_mode ? 6000 : 3000 );
+				earnedxp[ index ] += ( engage_mode ? 6000 : 3000 );
+				break;
+			}
+			case 59: // Dead Men Tell No Tales
+			{
+				g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Congratulations! Your reward for clearing the achievement is " + ( engage_mode ? "\"2 Medals\"" : "\"1 Medal\"" ) + "!\n" );
+				medals[ index ] += ( engage_mode ? 2 : 1 );
+				break;
+			}
+			case 60: // Freedom Awaits
+			{
+				if ( expamp[ index ] > 0 )
+				{
+					g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Can't redeem reward: You already have a multiplier.\n" );
+					return; // return instead of break to let player redeem the reward later
+				}
+				else
+				{
+					g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Congratulations! Your reward for clearing the achievement is \"x2 XP gain\" [" + ( engage_mode ? "4 hours" : "2 hours" ) + "]!\n" );
+					int duration = ( engage_mode ? 240 : 120 );
+					expamp[ index ] = 1;
+					expamptime[ index ] = duration + 1;
+				}
 				break;
 			}
 		}
