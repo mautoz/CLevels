@@ -1055,6 +1055,58 @@ void MapActivate()
 		
 		@g_SCTimer = @g_Scheduler.SetInterval( "zero_check", 0.10, g_Scheduler.REPEAT_INFINITE_TIMES );
 	}
+	// cs_hokkaido: game_text "result4txt" only fires on a 3-0 win
+	else if ( szMap == 'cs_hokkaido' )
+	{
+		@pEntity = g_EntityFuncs.Create( "info_target", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "sys_adata";
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "result4txt";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_test" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@g_SCTimer = @g_Scheduler.SetInterval( "cs_hokkaido_check", 0.10, g_Scheduler.REPEAT_INFINITE_TIMES );
+	}
+	// cs_galleon-f: the round ends with a win ("win_text") or a surrender ("surrender")
+	else if ( szMap == 'cs_galleon-f' )
+	{
+		@pEntity = g_EntityFuncs.Create( "info_target", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "sys_adata";
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "win_text";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_test" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "surrender";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_test" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@g_SCTimer = @g_Scheduler.SetInterval( "cs_galleon_check", 0.10, g_Scheduler.REPEAT_INFINITE_TIMES );
+	}
+	// yabma: game_text "text5" ("Your freedom awaits...") at the end
+	else if ( szMap == 'yabma' )
+	{
+		@pEntity = g_EntityFuncs.Create( "info_target", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "sys_adata";
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "text5";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_test" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@g_SCTimer = @g_Scheduler.SetInterval( "yabma_check", 0.10, g_Scheduler.REPEAT_INFINITE_TIMES );
+	}
 	else if ( szMap == 'clockwork' )
 	{
 		@pEntity = g_EntityFuncs.Create( "info_target", g_vecZero, g_vecZero, false );
@@ -2956,6 +3008,142 @@ void zero_check()
 						{
 							// Get!
 							pPlayerKVD.SetKeyvalue( "$i_a_unlock", 48 );
+						}
+					}
+				}
+			}
+		}
+		
+		g_EntityFuncs.Remove( pCheck );
+		return;
+	}
+}
+
+// Kawayuku Dekitane! (ID 58 -> $i_a_unlock 59)
+void cs_hokkaido_check()
+{
+	if ( szMap != 'cs_hokkaido' )
+		return;
+	
+	CBaseEntity@ pCheck = g_EntityFuncs.FindEntityByTargetname( null, "sys_adata" );
+	if ( pCheck is null )
+		return;
+	
+	CustomKeyvalues@ pKVD = pCheck.GetCustomKeyvalues();
+	
+	int iCheck = pKVD.GetKeyvalue( "$i_test" ).GetInteger();
+	if ( iCheck == 1 )
+	{
+		for ( int i = 1; i <= g_Engine.maxClients; i++ )
+		{
+			CBasePlayer@ pPlayer = g_PlayerFuncs.FindPlayerByIndex( i );
+			
+			if ( pPlayer !is null && pPlayer.IsConnected() )
+			{
+				// To prevent abuse (joining at the very end), player must have at least this much score
+				if ( pPlayer.pev.frags >= 10.0 )
+				{
+					// Get!
+					CustomKeyvalues@ pUnlock = pPlayer.GetCustomKeyvalues();
+					pUnlock.SetKeyvalue( "$i_a_unlock", 59 );
+				}
+			}
+		}
+		
+		g_EntityFuncs.Remove( pCheck );
+		return;
+	}
+}
+
+// Dead Men Tell No Tales (ID 59 -> $i_a_unlock 60)
+void cs_galleon_check()
+{
+	if ( szMap != 'cs_galleon-f' )
+		return;
+	
+	CBaseEntity@ pCheck = g_EntityFuncs.FindEntityByTargetname( null, "sys_adata" );
+	if ( pCheck is null )
+		return;
+	
+	// 60 second tolerance before timer starts
+	if ( pCheck.pev.iuser4 >= 600 )
+	{
+		// Timer started, finished in less than 20 minutes?
+		if ( pCheck.pev.iuser3 <= 12000 )
+		{
+			CustomKeyvalues@ pKVD = pCheck.GetCustomKeyvalues();
+			
+			int iCheck = pKVD.GetKeyvalue( "$i_test" ).GetInteger();
+			if ( iCheck == 1 )
+			{
+				for ( int i = 1; i <= g_Engine.maxClients; i++ )
+				{
+					CBasePlayer@ pPlayer = g_PlayerFuncs.FindPlayerByIndex( i );
+					
+					if ( pPlayer !is null && pPlayer.IsConnected() )
+					{
+						// Check whenever the player has no deaths
+						if ( pPlayer.m_iDeaths == 0 )
+						{
+							// Handicap [Medical Phobia] active?
+							CustomKeyvalues@ pPlayerKVD = pPlayer.GetCustomKeyvalues();
+							if ( pPlayerKVD.GetKeyvalue( "$i_handicap01" ).GetInteger() == 1 )
+							{
+								// To prevent abuse, player must have at least this much score
+								if ( pPlayer.pev.frags >= 25.0 )
+								{
+									// Get!
+									pPlayerKVD.SetKeyvalue( "$i_a_unlock", 60 );
+								}
+							}
+						}
+					}
+				}
+				
+				g_EntityFuncs.Remove( pCheck );
+				return;
+			}
+		}
+		
+		pCheck.pev.iuser3 = pCheck.pev.iuser3 + 1;
+	}
+	else
+		pCheck.pev.iuser4 = pCheck.pev.iuser4 + 1;
+}
+
+// Freedom Awaits (ID 60 -> $i_a_unlock 61)
+void yabma_check()
+{
+	if ( szMap != 'yabma' )
+		return;
+	
+	CBaseEntity@ pCheck = g_EntityFuncs.FindEntityByTargetname( null, "sys_adata" );
+	if ( pCheck is null )
+		return;
+	
+	CustomKeyvalues@ pKVD = pCheck.GetCustomKeyvalues();
+	
+	int iCheck = pKVD.GetKeyvalue( "$i_test" ).GetInteger();
+	if ( iCheck == 1 )
+	{
+		for ( int i = 1; i <= g_Engine.maxClients; i++ )
+		{
+			CBasePlayer@ pPlayer = g_PlayerFuncs.FindPlayerByIndex( i );
+			
+			if ( pPlayer !is null && pPlayer.IsConnected() )
+			{
+				// Check whenever the player has no deaths
+				if ( pPlayer.m_iDeaths == 0 )
+				{
+					// Handicap [Karmic Retribution] active?
+					CustomKeyvalues@ pPlayerKVD = pPlayer.GetCustomKeyvalues();
+					if ( pPlayerKVD.GetKeyvalue( "$i_handicap04" ).GetInteger() == 1 )
+					{
+						// To prevent abuse, player must have at least this much score
+						if ( pPlayer.pev.frags >= 25.0 )
+						{
+							// Get!
+							pPlayerKVD.SetKeyvalue( "$i_a_unlock", 61 );
 						}
 					}
 				}
