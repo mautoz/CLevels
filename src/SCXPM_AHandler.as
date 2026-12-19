@@ -1107,6 +1107,221 @@ void MapActivate()
 		
 		@g_SCTimer = @g_Scheduler.SetInterval( "yabma_check", 0.10, g_Scheduler.REPEAT_INFINITE_TIMES );
 	}
+	// kh1: game_text "picard12" = 12/12 silver coins, "picardcoingold" = gold coin, "crossbownowavailable" = bronze coin
+	else if ( szMap == 'kh1' )
+	{
+		@pEntity = g_EntityFuncs.Create( "info_target", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "sys_adata";
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "picard12";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_silver" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "picardcoingold";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_gold" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "crossbownowavailable";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_bronze" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@g_SCTimer = @g_Scheduler.SetInterval( "kh1_check", 0.10, g_Scheduler.REPEAT_INFINITE_TIMES );
+	}
+	// tox_silo: game_text "endtext" ("Good Job!") 6 s before game_end
+	else if ( szMap == 'tox_silo' )
+	{
+		@pEntity = g_EntityFuncs.Create( "info_target", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "sys_adata";
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "endtext";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_test" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@g_SCTimer = @g_Scheduler.SetInterval( "tox_silo_check", 0.10, g_Scheduler.REPEAT_INFINITE_TIMES );
+	}
+	// hplanet: game_text "end2_text" ("Good Job Team! You Rock!") 4 s before game_end
+	else if ( szMap == 'hplanet' )
+	{
+		@pEntity = g_EntityFuncs.Create( "info_target", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "sys_adata";
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "end2_text";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_test" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@g_SCTimer = @g_Scheduler.SetInterval( "hplanet_check", 0.10, g_Scheduler.REPEAT_INFINITE_TIMES );
+	}
+	// polar_rescue: "open_superdupersecret_s4" = 4-button secret solved; "startmap_extreme_msg" = Extreme selected; "mission_complete_msg" = MISSION COMPLETE (6 s before game_end)
+	else if ( szMap == 'polar_rescue' )
+	{
+		@pEntity = g_EntityFuncs.Create( "info_target", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "sys_adata";
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "open_superdupersecret_s4";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_secret" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "startmap_extreme_msg";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_extreme" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "mission_complete_msg";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_test" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@g_SCTimer = @g_Scheduler.SetInterval( "polar_rescue_check", 0.10, g_Scheduler.REPEAT_INFINITE_TIMES );
+	}
+	// sc_laundromat_v2: "secretfinale" = secret ending button (needs every key, weapon and boss), 24 s before game_end
+	else if ( szMap == 'sc_laundromat_v2' )
+	{
+		@pEntity = g_EntityFuncs.Create( "info_target", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "sys_adata";
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "secretfinale";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_test" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@g_SCTimer = @g_Scheduler.SetInterval( "laundromat_check", 0.10, g_Scheduler.REPEAT_INFINITE_TIMES );
+	}
+	// skylined: "finalshowdownmm1" = final extraction, 32 s before game_end
+	else if ( szMap == 'skylined' )
+	{
+		@pEntity = g_EntityFuncs.Create( "info_target", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "sys_adata";
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "finalshowdownmm1";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_test" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@g_SCTimer = @g_Scheduler.SetInterval( "skylined_check", 0.10, g_Scheduler.REPEAT_INFINITE_TIMES );
+	}
+	// shl series (Sweet Half-Life): every map writes who is present; shl_0 starts the run
+	else if ( szMap == 'shl_0' || szMap == 'shl_1' || szMap == 'shl_2' || szMap == 'shl_3' || szMap == 'shl_4' || szMap == 'shl_4b' || szMap == 'shl_5' || szMap == 'shl_5b' || szMap == 'shl_6' )
+	{
+		if ( szMap == 'shl_0' )
+		{
+			File@ thefile = g_FileSystem.OpenFile( "scripts/plugins/temp/shl_run.ini", OpenFile::WRITE );
+			if ( thefile !is null && thefile.IsOpen() )
+			{
+				thefile.Write( string( UnixTimestamp() ) );
+				thefile.Close();
+			}
+		}
+		
+		@g_SCTimer = @g_Scheduler.SetInterval( "shl_track", 15.0, g_Scheduler.REPEAT_INFINITE_TIMES );
+	}
+	// shl_7: any of the 3 endings (credits "sub_m5", "end_m" = THE END.....?, "usa_kill" = THE END)
+	else if ( szMap == 'shl_7' )
+	{
+		@pEntity = g_EntityFuncs.Create( "info_target", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "sys_adata";
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "sub_m5";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_test" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "end_m";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_test" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "usa_kill";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_test" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@g_SCTimer = @g_Scheduler.SetInterval( "shl_7_check", 0.10, g_Scheduler.REPEAT_INFINITE_TIMES );
+	}
+	// ns_escape: the map script (acehigh.as) fires "game_mm_start_rook/vet/leg" after the difficulty vote;
+	// "vote_end_win_save" = clean escape, "grunt" = escaped with an alien on board (does not count)
+	else if ( szMap == 'ns_escape' )
+	{
+		@pEntity = g_EntityFuncs.Create( "info_target", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "sys_adata";
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "game_mm_start_rook";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_diff" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "game_mm_start_vet";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_diff" );
+		pEntity.KeyValue( "m_iszNewValue", "2" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "game_mm_start_leg";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_diff" );
+		pEntity.KeyValue( "m_iszNewValue", "3" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "vote_end_win_save";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_test" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "grunt";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_alien" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		// "fin_mm_al" fires as soon as an alien boards (it reroutes the ending camera to the "grunt" path),
+		// so the alien ending is known right away instead of only when the camera reaches it
+		@pEntity = g_EntityFuncs.Create( "trigger_changevalue", g_vecZero, g_vecZero, false );
+		pEntity.pev.targetname = "fin_mm_al";
+		pEntity.pev.target = "sys_adata";
+		pEntity.KeyValue( "m_iszValueName", "$i_alien" );
+		pEntity.KeyValue( "m_iszNewValue", "1" );
+		pEntity.KeyValue( "m_iszValueType", "0" );
+		
+		@g_SCTimer = @g_Scheduler.SetInterval( "ns_escape_check", 0.10, g_Scheduler.REPEAT_INFINITE_TIMES );
+	}
 	else if ( szMap == 'clockwork' )
 	{
 		@pEntity = g_EntityFuncs.Create( "info_target", g_vecZero, g_vecZero, false );
@@ -3153,6 +3368,383 @@ void yabma_check()
 		g_EntityFuncs.Remove( pCheck );
 		return;
 	}
+}
+
+// Gives an achievement to a player, but only when the previous unlock was already processed
+// (the XP mod reads $i_a_unlock about once per second; two unlocks in a row would overwrite each other).
+// Returns false when the player still has a pending unlock, so the caller can try again later.
+// Returns true when the unlock was given now or before.
+bool mau_try_unlock( CBasePlayer@ pPlayer, const int iUnlock )
+{
+	CustomKeyvalues@ pKVD = pPlayer.GetCustomKeyvalues();
+	
+	// Already given (flag kept on the player entity)
+	string szDone = "$i_mau_given_" + iUnlock;
+	if ( pKVD.GetKeyvalue( szDone ).GetInteger() == 1 )
+		return true;
+	
+	if ( pKVD.GetKeyvalue( "$i_a_unlock" ).GetInteger() != 0 )
+		return false;
+	
+	pKVD.SetKeyvalue( "$i_a_unlock", iUnlock );
+	pKVD.SetKeyvalue( szDone, 1 );
+	return true;
+}
+
+// Make It So (ID 61 -> $i_a_unlock 62) and A Winner Is You! (ID 62 -> $i_a_unlock 63)
+void kh1_check()
+{
+	if ( szMap != 'kh1' )
+		return;
+	
+	CBaseEntity@ pCheck = g_EntityFuncs.FindEntityByTargetname( null, "sys_adata" );
+	if ( pCheck is null )
+		return;
+	
+	CustomKeyvalues@ pKVD = pCheck.GetCustomKeyvalues();
+	bool bSilver = ( pKVD.GetKeyvalue( "$i_silver" ).GetInteger() == 1 );
+	bool bAll = bSilver && ( pKVD.GetKeyvalue( "$i_gold" ).GetInteger() == 1 ) && ( pKVD.GetKeyvalue( "$i_bronze" ).GetInteger() == 1 );
+	
+	// iuser1: 0 = silver coins achievement not given yet, 1 = given (now waiting for gold + bronze)
+	if ( bSilver && pCheck.pev.iuser1 == 0 )
+	{
+		bool bPending = false;
+		for ( int i = 1; i <= g_Engine.maxClients; i++ )
+		{
+			CBasePlayer@ pPlayer = g_PlayerFuncs.FindPlayerByIndex( i );
+			if ( pPlayer !is null && pPlayer.IsConnected() && pPlayer.pev.frags >= 10.0 )
+			{
+				if ( !mau_try_unlock( pPlayer, 62 ) )
+					bPending = true;
+			}
+		}
+		
+		if ( !bPending )
+		{
+			pCheck.pev.iuser1 = 1;
+		}
+		return;
+	}
+	
+	if ( bAll && pCheck.pev.iuser1 == 1 )
+	{
+		bool bPending = false;
+		for ( int i = 1; i <= g_Engine.maxClients; i++ )
+		{
+			CBasePlayer@ pPlayer = g_PlayerFuncs.FindPlayerByIndex( i );
+			if ( pPlayer !is null && pPlayer.IsConnected() && pPlayer.pev.frags >= 10.0 )
+			{
+				if ( !mau_try_unlock( pPlayer, 63 ) )
+					bPending = true;
+			}
+		}
+		
+		if ( !bPending )
+			g_EntityFuncs.Remove( pCheck );
+	}
+}
+
+// Shared end-of-map check: no deaths + one handicap + minimum score
+void mau_nodeath_handicap_check( const string& in szMapName, const string& in szHandicapKey, const int iUnlock )
+{
+	if ( szMap != szMapName )
+		return;
+	
+	CBaseEntity@ pCheck = g_EntityFuncs.FindEntityByTargetname( null, "sys_adata" );
+	if ( pCheck is null )
+		return;
+	
+	CustomKeyvalues@ pKVD = pCheck.GetCustomKeyvalues();
+	if ( pKVD.GetKeyvalue( "$i_test" ).GetInteger() != 1 )
+		return;
+	
+	for ( int i = 1; i <= g_Engine.maxClients; i++ )
+	{
+		CBasePlayer@ pPlayer = g_PlayerFuncs.FindPlayerByIndex( i );
+		
+		if ( pPlayer !is null && pPlayer.IsConnected() )
+		{
+			// Check whenever the player has no deaths
+			if ( pPlayer.m_iDeaths == 0 )
+			{
+				CustomKeyvalues@ pPlayerKVD = pPlayer.GetCustomKeyvalues();
+				if ( pPlayerKVD.GetKeyvalue( szHandicapKey ).GetInteger() == 1 )
+				{
+					// To prevent abuse, player must have at least this much score
+					if ( pPlayer.pev.frags >= 25.0 )
+					{
+						// Get!
+						pPlayerKVD.SetKeyvalue( "$i_a_unlock", iUnlock );
+					}
+				}
+			}
+		}
+	}
+	
+	g_EntityFuncs.Remove( pCheck );
+}
+
+// Hazmat Not Required (ID 63 -> $i_a_unlock 64): handicap [Obsolete Technology]
+void tox_silo_check() { mau_nodeath_handicap_check( 'tox_silo', "$i_handicap02", 64 ); }
+
+// Hostile Takeover (ID 64 -> $i_a_unlock 65): handicap [Dead Weight]
+void hplanet_check() { mau_nodeath_handicap_check( 'hplanet', "$i_handicap08", 65 ); }
+
+// Leave No Wounded (ID 67 -> $i_a_unlock 68): handicap [Realism]
+void skylined_check() { mau_nodeath_handicap_check( 'skylined', "$i_handicap05", 68 ); }
+
+// For Whom the Bell Tolls (ID 65 -> $i_a_unlock 66) and Maximum Unfair (ID 68 -> $i_a_unlock 69)
+void polar_rescue_check()
+{
+	if ( szMap != 'polar_rescue' )
+		return;
+	
+	CBaseEntity@ pCheck = g_EntityFuncs.FindEntityByTargetname( null, "sys_adata" );
+	if ( pCheck is null )
+		return;
+	
+	CustomKeyvalues@ pKVD = pCheck.GetCustomKeyvalues();
+	
+	// Secret door: everyone on the map with some score (it can be solved more than once, so only the first time counts)
+	if ( pKVD.GetKeyvalue( "$i_secret" ).GetInteger() == 1 && pCheck.pev.iuser1 == 0 )
+	{
+		bool bPending = false;
+		for ( int i = 1; i <= g_Engine.maxClients; i++ )
+		{
+			CBasePlayer@ pPlayer = g_PlayerFuncs.FindPlayerByIndex( i );
+			if ( pPlayer !is null && pPlayer.IsConnected() && pPlayer.pev.frags >= 10.0 )
+			{
+				if ( !mau_try_unlock( pPlayer, 66 ) )
+					bPending = true;
+			}
+		}
+		
+		if ( !bPending )
+		{
+			pCheck.pev.iuser1 = 1;
+		}
+		return;
+	}
+	
+	// Mission complete on Extreme: players still alive at the end (survival mode)
+	if ( pKVD.GetKeyvalue( "$i_test" ).GetInteger() == 1 )
+	{
+		if ( pKVD.GetKeyvalue( "$i_extreme" ).GetInteger() != 1 )
+		{
+			g_EntityFuncs.Remove( pCheck );
+			return;
+		}
+		
+		bool bPending = false;
+		for ( int i = 1; i <= g_Engine.maxClients; i++ )
+		{
+			CBasePlayer@ pPlayer = g_PlayerFuncs.FindPlayerByIndex( i );
+			if ( pPlayer !is null && pPlayer.IsConnected() && pPlayer.IsAlive() && pPlayer.pev.frags >= 25.0 )
+			{
+				if ( !mau_try_unlock( pPlayer, 69 ) )
+					bPending = true;
+			}
+		}
+		
+		if ( !bPending )
+			g_EntityFuncs.Remove( pCheck );
+	}
+}
+
+// Failed to Do Laundry (ID 66 -> $i_a_unlock 67)
+void laundromat_check()
+{
+	if ( szMap != 'sc_laundromat_v2' )
+		return;
+	
+	CBaseEntity@ pCheck = g_EntityFuncs.FindEntityByTargetname( null, "sys_adata" );
+	if ( pCheck is null )
+		return;
+	
+	CustomKeyvalues@ pKVD = pCheck.GetCustomKeyvalues();
+	if ( pKVD.GetKeyvalue( "$i_test" ).GetInteger() != 1 )
+		return;
+	
+	for ( int i = 1; i <= g_Engine.maxClients; i++ )
+	{
+		CBasePlayer@ pPlayer = g_PlayerFuncs.FindPlayerByIndex( i );
+		
+		// Mostly a puzzle map, so the minimum score is low
+		if ( pPlayer !is null && pPlayer.IsConnected() && pPlayer.pev.frags >= 5.0 )
+			pPlayer.GetCustomKeyvalues().SetKeyvalue( "$i_a_unlock", 67 );
+	}
+	
+	g_EntityFuncs.Remove( pCheck );
+}
+
+// shl run id = Unix time when shl_0 started (scripts/plugins/temp/shl_run.ini)
+string shl_run_id()
+{
+	string line = "";
+	File@ thefile = g_FileSystem.OpenFile( "scripts/plugins/temp/shl_run.ini", OpenFile::READ );
+	if ( thefile !is null && thefile.IsOpen() )
+	{
+		thefile.ReadLine( line );
+		thefile.Close();
+	}
+	line.Trim();
+	return line;
+}
+
+// Writes the players present on this shl map; the first line is the run id, so lists from older runs never count
+void shl_track()
+{
+	if ( szMap.SubString( 0, 4 ) != 'shl_' || szMap == 'shl_7' )
+		return;
+	
+	string szRun = shl_run_id();
+	if ( szRun.Length() == 0 )
+		return;
+	
+	File@ thefile = g_FileSystem.OpenFile( "scripts/plugins/temp/" + szMap + ".lst", OpenFile::WRITE );
+	if ( thefile !is null && thefile.IsOpen() )
+	{
+		thefile.Write( szRun + "\n" );
+		for ( int i = 1; i <= g_Engine.maxClients; i++ )
+		{
+			CBasePlayer@ pPlayer = g_PlayerFuncs.FindPlayerByIndex( i );
+			if ( pPlayer !is null && pPlayer.IsConnected() )
+				thefile.Write( g_EngineFuncs.GetPlayerAuthId( pPlayer.edict() ) + "\n" );
+		}
+		thefile.Close();
+	}
+}
+
+// Was this player on the list of this map, in this run?
+bool shl_was_present( const string& in szMapName, const string& in szRun, const string& in szSteamID )
+{
+	bool bFound = false;
+	File@ thefile = g_FileSystem.OpenFile( "scripts/plugins/temp/" + szMapName + ".lst", OpenFile::READ );
+	if ( thefile !is null && thefile.IsOpen() )
+	{
+		string line;
+		thefile.ReadLine( line );
+		line.Trim();
+		if ( line == szRun )
+		{
+			while ( !thefile.EOFReached() )
+			{
+				thefile.ReadLine( line );
+				line.Trim();
+				if ( line == szSteamID )
+				{
+					bFound = true;
+					break;
+				}
+			}
+		}
+		thefile.Close();
+	}
+	return bFound;
+}
+
+// Beyond the Infinite (ID 69 -> $i_a_unlock 70)
+void shl_7_check()
+{
+	if ( szMap != 'shl_7' )
+		return;
+	
+	CBaseEntity@ pCheck = g_EntityFuncs.FindEntityByTargetname( null, "sys_adata" );
+	if ( pCheck is null )
+		return;
+	
+	CustomKeyvalues@ pKVD = pCheck.GetCustomKeyvalues();
+	if ( pKVD.GetKeyvalue( "$i_test" ).GetInteger() != 1 )
+		return;
+	
+	g_EntityFuncs.Remove( pCheck );
+	
+	string szRun = shl_run_id();
+	if ( szRun.Length() == 0 )
+		return;
+	
+	// Under 90 minutes since shl_0 started?
+	if ( UnixTimestamp() - atoi( szRun ) > 90 * 60 )
+		return;
+	
+	// Hidden path: shl_4b and shl_5b instead of shl_5
+	array< string > szMaps = { 'shl_0', 'shl_1', 'shl_2', 'shl_3', 'shl_4', 'shl_4b', 'shl_5b', 'shl_6' };
+	
+	for ( int i = 1; i <= g_Engine.maxClients; i++ )
+	{
+		CBasePlayer@ pPlayer = g_PlayerFuncs.FindPlayerByIndex( i );
+		if ( pPlayer is null || !pPlayer.IsConnected() )
+			continue;
+		
+		// No minimum score here: shl_7 has almost no monsters and the score resets on every map change.
+		// Being present on every map of the run (checked below) is what prevents abuse.
+		string szSteamID = g_EngineFuncs.GetPlayerAuthId( pPlayer.edict() );
+		bool bAll = true;
+		for ( uint m = 0; m < szMaps.length(); m++ )
+		{
+			if ( !shl_was_present( szMaps[ m ], szRun, szSteamID ) )
+			{
+				bAll = false;
+				break;
+			}
+		}
+		
+		if ( bAll )
+			pPlayer.GetCustomKeyvalues().SetKeyvalue( "$i_a_unlock", 70 );
+	}
+}
+
+// Rookie Commander (ID 70 -> 71), Veteran Commander (ID 71 -> 72), Legendary Commander (ID 72 -> 73)
+void ns_escape_check()
+{
+	if ( szMap != 'ns_escape' )
+		return;
+	
+	CBaseEntity@ pCheck = g_EntityFuncs.FindEntityByTargetname( null, "sys_adata" );
+	if ( pCheck is null )
+		return;
+	
+	CustomKeyvalues@ pKVD = pCheck.GetCustomKeyvalues();
+	if ( pKVD.GetKeyvalue( "$i_test" ).GetInteger() != 1 )
+		return;
+	
+	// Wait 1 second: the alien flag is set when "fin_mm_al" fires (alien on board), let same-moment triggers settle
+	if ( pCheck.pev.iuser4 < 10 )
+	{
+		pCheck.pev.iuser4 = pCheck.pev.iuser4 + 1;
+		return;
+	}
+	
+	int iDiff = pKVD.GetKeyvalue( "$i_diff" ).GetInteger();
+	if ( pKVD.GetKeyvalue( "$i_alien" ).GetInteger() == 1 || iDiff < 1 )
+	{
+		g_EntityFuncs.Remove( pCheck );
+		return;
+	}
+	
+	// iuser1 = how many tiers were already given (Rookie, Veteran, Legendary), one at a time
+	int iTier = pCheck.pev.iuser1 + 1;
+	if ( iTier > iDiff )
+	{
+		g_EntityFuncs.Remove( pCheck );
+		return;
+	}
+	
+	bool bPending = false;
+	for ( int i = 1; i <= g_Engine.maxClients; i++ )
+	{
+		CBasePlayer@ pPlayer = g_PlayerFuncs.FindPlayerByIndex( i );
+		
+		// To prevent abuse, player must have at least this much score
+		if ( pPlayer !is null && pPlayer.IsConnected() && pPlayer.pev.frags >= 15.0 )
+		{
+			if ( !mau_try_unlock( pPlayer, 70 + iTier ) )
+				bPending = true;
+		}
+	}
+	
+	if ( !bPending )
+		pCheck.pev.iuser1 = iTier;
 }
 
 void clockwork_check()
