@@ -113,7 +113,19 @@ const array< string > szAchievementNames =
 	// New achievements must always be added at the END of this list (the vault depends on the order)
 	"Kawayuku Dekitane!",
 	"Dead Men Tell No Tales",
-	"Freedom Awaits"
+	"Freedom Awaits",
+	"Make It So",
+	"A Winner Is You!",
+	"Hazmat Not Required",
+	"Hostile Takeover",
+	"For Whom the Bell Tolls",
+	"Failed to Do Laundry",
+	"Leave No Wounded",
+	"Maximum Unfair",
+	"Beyond the Infinite",
+	"Rookie Commander",
+	"Veteran Commander",
+	"Legendary Commander"
 };
 
 array< int > xp( 33 );
@@ -8002,6 +8014,30 @@ string GetAchievementMission( const int& in iAchievementID )
 			szReturn = "Clear map cs_galleon-f:\n\n> No deaths\n> With handicap [Medical Phobia]\n> In less than 20 minutes"; break;
 		case 60: // Freedom Awaits
 			szReturn = "Clear map yabma:\n\n> No deaths\n> With handicap [Karmic Retribution]"; break;
+		case 61: // Make It So
+			szReturn = "On kh1, find all 12 hidden silver Picard coins"; break;
+		case 62: // A Winner Is You!
+			szReturn = "On kh1, find all 15 Picard coins:\n\n> 12 silver coins\n> The gold coin\n> The bronze coin"; break;
+		case 63: // Hazmat Not Required
+			szReturn = "Clear map tox_silo:\n\n> No deaths\n> With handicap [Obsolete Technology]"; break;
+		case 64: // Hostile Takeover
+			szReturn = "Clear map hplanet:\n\n> No deaths\n> With handicap [Dead Weight]"; break;
+		case 65: // For Whom the Bell Tolls
+			szReturn = "On polar_rescue, open the super duper secret door"; break;
+		case 66: // Failed to Do Laundry
+			szReturn = "On sc_laundromat_v2, reach the secret ending:\n\n> Find all the keys\n> Pick up every weapon\n> Defeat every boss"; break;
+		case 67: // Leave No Wounded
+			szReturn = "Clear map skylined:\n\n> No deaths\n> With handicap [Realism]"; break;
+		case 68: // Maximum Unfair
+			szReturn = "Complete the mission on polar_rescue:\n\n> On Extreme difficulty (survival mode)\n> Be alive at the end"; break;
+		case 69: // Beyond the Infinite
+			szReturn = "Clear the shl series through the hidden path:\n\n> shl_0 to shl_7 via shl_4b and shl_5b\n> Present on every map\n> In less than 90 minutes"; break;
+		case 70: // Rookie Commander
+			szReturn = "Escape from ns_escape on Rookie difficulty or higher\n(without an alien on board)"; break;
+		case 71: // Veteran Commander
+			szReturn = "Escape from ns_escape on Veteran difficulty or higher\n(without an alien on board)"; break;
+		case 72: // Legendary Commander
+			szReturn = "Escape from ns_escape on Legendary difficulty\n(without an alien on board)"; break;
 		default:
 			szReturn = "ERR_UNKNOWN_ACHIEVEMENT"; break;
 	}
@@ -8263,6 +8299,107 @@ void GiveAchievementReward( const int& in index, const int& in iAchievementID )
 				break;
 			}
 			case 60: // Freedom Awaits
+			{
+				if ( expamp[ index ] > 0 )
+				{
+					g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Can't redeem reward: You already have a multiplier.\n" );
+					return; // return instead of break to let player redeem the reward later
+				}
+				else
+				{
+					g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Congratulations! Your reward for clearing the achievement is \"x2 XP gain\" [" + ( engage_mode ? "4 hours" : "2 hours" ) + "]!\n" );
+					int duration = ( engage_mode ? 240 : 120 );
+					expamp[ index ] = 1;
+					expamptime[ index ] = duration + 1;
+				}
+				break;
+			}
+			case 61: // Make It So
+			{
+				g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Congratulations! Your reward for clearing the achievement is " + ( engage_mode ? "\"4,000 XP\"" : "\"2,000 XP\"" ) + "!\n" );
+				xp[ index ] += ( engage_mode ? 4000 : 2000 );
+				earnedxp[ index ] += ( engage_mode ? 4000 : 2000 );
+				break;
+			}
+			case 62: // A Winner Is You!
+			{
+				g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Congratulations! Your reward for clearing the achievement is " + ( engage_mode ? "\"2 Medals\"" : "\"1 Medal\"" ) + "!\n" );
+				medals[ index ] += ( engage_mode ? 2 : 1 );
+				break;
+			}
+			case 63: // Hazmat Not Required
+			{
+				g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Congratulations! Your reward for clearing the achievement is " + ( engage_mode ? "\"8,000 XP\"" : "\"4,000 XP\"" ) + "!\n" );
+				xp[ index ] += ( engage_mode ? 8000 : 4000 );
+				earnedxp[ index ] += ( engage_mode ? 8000 : 4000 );
+				break;
+			}
+			case 64: // Hostile Takeover
+			{
+				g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Congratulations! Your reward for clearing the achievement is " + ( engage_mode ? "\"4,000 XP\"" : "\"2,000 XP\"" ) + "!\n" );
+				xp[ index ] += ( engage_mode ? 4000 : 2000 );
+				earnedxp[ index ] += ( engage_mode ? 4000 : 2000 );
+				break;
+			}
+			case 65: // For Whom the Bell Tolls
+			{
+				g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Congratulations! Your reward for clearing the achievement is " + ( engage_mode ? "\"6,000 XP\"" : "\"3,000 XP\"" ) + "!\n" );
+				xp[ index ] += ( engage_mode ? 6000 : 3000 );
+				earnedxp[ index ] += ( engage_mode ? 6000 : 3000 );
+				break;
+			}
+			case 66: // Failed to Do Laundry (hardest one: every key, weapon and boss of the map)
+			{
+				g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Congratulations! Your reward for clearing the achievement is " + ( engage_mode ? "\"4 Medals + 20,000 XP\"" : "\"2 Medals + 10,000 XP\"" ) + "!\n" );
+				medals[ index ] += ( engage_mode ? 4 : 2 );
+				xp[ index ] += ( engage_mode ? 20000 : 10000 );
+				earnedxp[ index ] += ( engage_mode ? 20000 : 10000 );
+				break;
+			}
+			case 67: // Leave No Wounded
+			{
+				g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Congratulations! Your reward for clearing the achievement is " + ( engage_mode ? "\"6,000 XP\"" : "\"3,000 XP\"" ) + "!\n" );
+				xp[ index ] += ( engage_mode ? 6000 : 3000 );
+				earnedxp[ index ] += ( engage_mode ? 6000 : 3000 );
+				break;
+			}
+			case 68: // Maximum Unfair
+			{
+				g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Congratulations! Your reward for clearing the achievement is " + ( engage_mode ? "\"20,000 XP\"" : "\"10,000 XP\"" ) + "!\n" );
+				xp[ index ] += ( engage_mode ? 20000 : 10000 );
+				earnedxp[ index ] += ( engage_mode ? 20000 : 10000 );
+				break;
+			}
+			case 69: // Beyond the Infinite
+			{
+				if ( expamp[ index ] > 0 )
+				{
+					g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Can't redeem reward: You already have a multiplier.\n" );
+					return; // return instead of break to let player redeem the reward later
+				}
+				else
+				{
+					g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Congratulations! Your reward for clearing the achievement is \"x3 XP gain\" [" + ( engage_mode ? "2 hours" : "1 hour" ) + "]!\n" );
+					int duration = ( engage_mode ? 120 : 60 );
+					expamp[ index ] = 2;
+					expamptime[ index ] = duration + 1;
+				}
+				break;
+			}
+			case 70: // Rookie Commander
+			{
+				g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Congratulations! Your reward for clearing the achievement is " + ( engage_mode ? "\"4,000 XP\"" : "\"2,000 XP\"" ) + "!\n" );
+				xp[ index ] += ( engage_mode ? 4000 : 2000 );
+				earnedxp[ index ] += ( engage_mode ? 4000 : 2000 );
+				break;
+			}
+			case 71: // Veteran Commander
+			{
+				g_PlayerFuncs.ClientPrint( pPlayer, HUD_PRINTTALK, "[SCXPM] Congratulations! Your reward for clearing the achievement is " + ( engage_mode ? "\"2 Medals\"" : "\"1 Medal\"" ) + "!\n" );
+				medals[ index ] += ( engage_mode ? 2 : 1 );
+				break;
+			}
+			case 72: // Legendary Commander
 			{
 				if ( expamp[ index ] > 0 )
 				{
